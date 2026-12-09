@@ -11,8 +11,10 @@
       ] }
     ],
     "Notification": [
-      { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" notify Notification", "timeout": 30, "async": true } ] },
-      { "matcher": "permission_prompt", "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" haptic KNOCK", "timeout": 10, "async": true } ] }
+      { "matcher": "permission_prompt", "hooks": [
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" notify Notification", "timeout": 30, "async": true },
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" haptic KNOCK", "timeout": 10, "async": true }
+      ] }
     ],
     "PreToolUse": [
       { "matcher": "AskUserQuestion", "hooks": [
