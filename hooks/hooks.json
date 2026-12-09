@@ -1,0 +1,24 @@
+{
+  "description": "Toast + MX Master 4 haptic notifications on stop, permission prompt and question.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" register", "timeout": 10, "async": true } ] }
+    ],
+    "Stop": [
+      { "hooks": [
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" notify Stop", "timeout": 30, "async": true },
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" haptic COMPLETED", "timeout": 10, "async": true }
+      ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" notify Notification", "timeout": 30, "async": true } ] },
+      { "matcher": "permission_prompt", "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" haptic KNOCK", "timeout": 10, "async": true } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "AskUserQuestion", "hooks": [
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" haptic HAPPY_ALERT", "timeout": 10, "async": true },
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/dist/toast-haptic-notify.exe\" notify Question", "timeout": 30, "async": true }
+      ] }
+    ]
+  }
+}

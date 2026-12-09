@@ -1,0 +1,12 @@
+{
+  "name": "yeongkyo1997",
+  "owner": { "name": "yeongkyo1997" },
+  "description": "Personal Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "toast-haptic-notify",
+      "source": "./",
+      "description": "Windows toast + MX Master 4 haptic notifications for Claude Code."
+    }
+  ]
+}
